@@ -1,0 +1,364 @@
+  <!DOCTYPE html>
+<html>
+<head>
+
+    <title>Web Dev Arcade: The Learning Hub</title>
+    
+  
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0a0a1a;       
+            --card-bg: #151530;         
+            --primary-cyan: #00ffff;    
+            --accent-pink: #ff00ff;     
+            --text-color: #e0e0e0;      
+            --font-header: 'Press Start 2P', cursive;
+            --font-body: 'VT323', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 1.4rem;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        
+        .arcade-box {
+            background-color: var(card-bg);
+            border: 4px solid var(--primary-cyan);
+            padding: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        }
+
+       
+        .arcade-box::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: -4px;
+            width: 20px; height: 20px;
+            border-top: 4px solid var(--accent-pink);
+            border-left: 4px solid var(--accent-pink);
+        }
+        .arcade-box::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; right: -4px;
+            width: 20px; height: 20px;
+            border-bottom: 4px solid var(--accent-pink);
+            border-right: 4px solid var(--accent-pink);
+        }
+
+        .section-title {
+            font-family: var(--font-header);
+            color: var(--primary-cyan);
+            text-shadow: 2px 2px 0px #000;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+       
+        nav {
+            background-color: #000;
+            border-bottom: 4px solid var(--accent-pink);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(255, 0, 255, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin: 10px 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-family: var(--font-header);
+            font-size: 0.7rem;
+            padding: 10px 15px;
+            border: 2px solid var(--primary-cyan);
+            background-color: #000;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-cyan);
+            color: #000;
+            box-shadow: 0 0 10px var(--primary-cyan);
+            cursor: pointer;
+        }
+
+       
+        .btn-arcade {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-pink);
+            border: 2px solid var(--accent-pink);
+            font-family: var(--font-header);
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-arcade:hover {
+            background-color: var(--accent-pink);
+            color: #fff;
+            box-shadow: 4px 4px 0px var(--primary-cyan);
+            transform: translate(-2px, -2px);
+        }
+
+        .btn-arcade:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+
+       
+        header#logo-area {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #000;
+            border-bottom: 4px solid var(--primary-cyan);
+        }
+
+        #logo-text {
+            font-family: var(--font-header);
+            color: var(--accent-pink);
+            font-size: 2.2rem;
+            text-shadow: 3px 3px 0px #000, 0 0 10px var(--accent-pink);
+            margin-bottom: 10px;
+        }
+
+        #slogan {
+            color: var(--primary-cyan);
+            font-family: var(--font-body);
+            letter-spacing: 2px;
+            font-size: 1.4rem;
+        }
+
+       
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .lesson-card {
+            border: 2px solid var(--accent-pink);
+            padding: 15px;
+            background: rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        .lesson-card:hover {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 10px var(--primary-cyan);
+        }
+
+        .lesson-card h3 {
+            color: var(--primary-cyan);
+            font-family: var(--font-header);
+            font-size: 0.9rem;
+            margin-top: 0;
+        }
+
+     
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        label {
+            color: var(--accent-pink);
+            font-family: var(--font-header);
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        input, textarea, select {
+            background-color: #000;
+            border: 2px solid var(--primary-cyan);
+            color: var(--primary-cyan);
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(0, 255, 255, 0.3);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            background-color: #111;
+            box-shadow: 0 0 10px var(--accent-pink);
+            border-color: var(--accent-pink);
+        }
+
+      
+        footer {
+            background-color: #000;
+            border-top: 4px solid var(--primary-cyan);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            color: var(--accent-pink);
+            font-family: var(--font-header);
+            margin-bottom: 15px;
+        }
+
+        
+        .highlight {
+            color: var(--primary-cyan);
+            font-weight: bold;
+        }
+
+        .pink-text {
+            color: var(--accent-pink);
+        }
+
+       
+        .media-placeholder {
+            width: 100%;
+            background-color: #000;
+            border: 2px dashed var(--primary-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-cyan);
+            font-family: var(--font-header);
+            font-size: 0.8rem;
+            min-height: 200px;
+            margin-bottom: 20px;
+        }
+
+        .media-placeholder-small {
+            width: 100%;
+            height: 150px;
+            background-color: #000;
+            border: 2px dashed var(--accent-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-pink);
+            font-family: var(--font-header);
+            font-size: 0.7rem;
+        }
+
+    </style>
+  
+ <section id="lessons" class="arcade-box">
+            <h2 class="section-title">LEVEL SELECT</h2>
+            <p>Choose your quest:</p>
+            
+            <div class="lesson-grid">
+                
+                <div class="lesson-card">
+                    
+                    <img src="https://i.pinimg.com/1200x/3e/48/88/3e48880bd37ad8ee88bbd0c02f3d8f78.jpg" alt="Hyperlink Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>1. HYPERLINKS</h3>
+                    <p>Learn to navigate between pages using anchor tags.</p>
+                    <a href="L1.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+
+                
+                <div class="lesson-card">
+                    <img src="https://i.pinimg.com/736x/57/fc/17/57fc1752bef79873389771ff674e8e32.jpg" alt="Frames Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>2. FRAMES</h3>
+                    <p>Split your window into multiple sections.</p>
+                    <a href="L2.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+
+               
+                <div class="lesson-card">
+                    <img src="https://i.pinimg.com/736x/4a/b3/ca/4ab3ca15abf786459b9c26262601b28c.jpg" alt="Webforms Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>3. WEBFORMS</h3>
+                    <p>Create inputs, checkboxes, and submit buttons.</p>
+                    <a href="L3.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+
+                
+                <div class="lesson-card">
+                    <img src="https://i.pinimg.com/736x/5e/78/c3/5e78c31a7db2abcc7d226f55cc9bc288.jpg" alt="Intro CSS Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>4. INTRO TO CSS</h3>
+                    <p>Introduction to styling and design basics.</p>
+                    <a href="L4.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+
+               
+                <div class="lesson-card">
+                    <img src="https://i.pinimg.com/736x/61/a4/8b/61a48b442e182d3b06f9db6ad3722487.jpg" alt="Selectors Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>5. CSS SELECTORS</h3>
+                    <p>Master <span class="highlight">Div</span>, <span class="highlight">Span</span>, Class, ID.</p>
+                    <a href="L5.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+
+                
+                <div class="lesson-card">
+                    <img src="https://i.pinimg.com/1200x/ce/a0/98/cea09801ce00a3a1865df796f6b8043c.jpg" alt="Text Formatting Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>6. TEXT FORMATTING</h3>
+                    <p>Bold, italic, and alignment techniques.</p>
+                    <a href="L6.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+
+                
+               <div class="lesson-card">
+                    <img src="https://i.pinimg.com/1200x/db/dc/7a/dbdc7a0e97f4a49138f241929246cf72.jpg" alt="Layout Image" style="width:100%; height: 100px; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--primary-cyan);">
+                    <h3>7. LAYOUT FORMATTING</h3>
+                    <p>Master Flexbox and Grid for advanced layouts.</p>
+                    <a href="L7.html" class="btn-arcade">PLAY LEVEL</a>
+                </div>
+            </div>
+        </section>
+		
+		<footer>
+        <div class="footer-logo">The Digital Starship</div>
+        <p>Created by: <span class="highlight">KYLA JANE VARGAS </span> | Grade & Section: <span class="pink-text">9-ASSERTIVENESS</span></p>
+        <p style="margin-top: 15px;">&copy; 2023 Web Development Learning Hub. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">Press Start 2P font courtesy of Google Fonts</p>
+    </footer>
+
+</body>
+</html>
